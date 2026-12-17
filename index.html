@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sandy's Hurrah — A Celebration of Life</title>
+  <meta name="description" content="Join us for Sandy's Hurrah, a celebration of life. Sunday 31 January 2027 from 12 noon at Calverley's Brewery. Dress code: Fabulous.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Sandy's Hurrah — A Celebration of Life">
+  <meta property="og:description" content="Sunday 31 January 2027, from 12 noon at Calverley's Brewery. Dress code: Fabulous.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Italiana&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#slide-details">Skip to the details</a>
+
+  <div class="bg-wash" aria-hidden="true"></div>
+
+  <main class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Sandy's Hurrah invitation">
+    <div class="track" id="track">
+
+      <!-- 1 · INVITATION -->
+      <section class="slide slide-invite" id="slide-invite" aria-roledescription="slide" aria-label="1 of 3: The invitation">
+        <img class="invite-page" src="data/invite-preview.jpg" alt="Sandy's Hurrah invitation — a celebration of life on 31st January 2027 at Calverley's Brewery">
+      </section>
+
+      <!-- 2 · DETAILS -->
+      <section class="slide slide-details" id="slide-details" aria-roledescription="slide" aria-label="2 of 3: The details" aria-hidden="true">
+        <div class="details-inner">
+          <p class="eyebrow">A Celebration of Life</p>
+          <h1 class="script-title">Sandy's Hurrah</h1>
+          <div class="rule" aria-hidden="true"><span></span></div>
+          <p class="lede">Please join us for an afternoon of celebrance of an icon.</p>
+
+          <dl class="details-list">
+            <div class="details-row">
+              <dt>When</dt>
+              <dd>Sunday, 31 January 2027<span class="sub">from 12 noon</span></dd>
+            </div>
+            <div class="details-row">
+              <dt>Where</dt>
+              <dd>Calverley's Brewery</dd>
+            </div>
+            <div class="details-row">
+              <dt>Dress code</dt>
+              <dd><span class="dress">Fabulous</span></dd>
+            </div>
+          </dl>
+
+          <button class="pill-btn" id="detailsRsvpBtn" type="button">
+            Kindly RSVP <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3 · RSVP -->
+      <section class="slide slide-rsvp" id="slide-rsvp" aria-roledescription="slide" aria-label="3 of 3: RSVP" aria-hidden="true">
+        <div class="rsvp-inner">
+          <p class="eyebrow">Kindly reply</p>
+          <h2 class="script-title">Will you join us?</h2>
+          <div class="rule" aria-hidden="true"><span></span></div>
+          <p class="lede">Let us know if you can make it. Your reply helps us save you a seat.</p>
+
+          <div class="form-card">
+            <iframe
+              src="https://docs.google.com/forms/d/e/1FAIpQLSdaDk8RdmbvZJBGxaqFY6eaYDapBlczW5LGOb5lyXjVIWYnJQ/viewform?embedded=true"
+              width="640" height="826" frameborder="0" marginheight="0" marginwidth="0"
+              loading="lazy" title="RSVP form for Sandy's Hurrah">Loading…</iframe>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <nav class="site-nav" aria-label="Carousel navigation">
+    <div class="dots" role="tablist" aria-label="Slides">
+      <button class="dot is-active" type="button" role="tab" aria-selected="true" aria-label="Invitation" data-goto="0"></button>
+      <button class="dot" type="button" role="tab" aria-selected="false" aria-label="Details" data-goto="1"></button>
+      <button class="dot" type="button" role="tab" aria-selected="false" aria-label="RSVP" data-goto="2"></button>
+    </div>
+  </nav>
+
+  <p class="sr-only" id="srStatus" aria-live="polite"></p>
+
+  <noscript>
+    <p class="noscript-note">Please <a href="data/invite.pdf">open the invitation (PDF)</a> or use the carousel arrows. JavaScript is needed for the carousel and RSVP.</p>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>

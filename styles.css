@@ -1,0 +1,389 @@
+/* =========================================================
+   Sandy's Hurrah — A Celebration of Life
+   ========================================================= */
+
+:root {
+  --paper: #f5efe4;
+  --paper-light: #faf6ef;
+  --paper-deep: #e9dfcd;
+
+  --ink: #24211d;
+  --ink-soft: #5e564b;
+  --ink-faint: #8b8176;
+
+  --blue: #a9bfd8;
+  --blue-deep: #7f9bbd;
+  --blue-mist: #dbe5f0;
+
+  --gold: #b49b72;
+
+  --header-h: 44px;
+  --footer-h: 78px;
+
+  --ease: cubic-bezier(.65, 0, .35, 1);
+  --ease-soft: cubic-bezier(.22, .75, .25, 1);
+
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --display: 'Italiana', 'Cormorant Garamond', Georgia, serif;
+  --script: 'Pinyon Script', 'Snell Roundhand', 'Apple Chancery', cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1rem + .25vw, 1.2rem);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Soft washes + paper grain */
+.bg-wash {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: #ffffff;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+img { max-width: 100%; }
+
+button { font: inherit; color: inherit; }
+
+::selection { background: rgba(169, 191, 216, .55); color: var(--ink); }
+
+/* ---------- Utilities ---------- */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper-light);
+  font-family: var(--display);
+  font-size: .72rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: top .25s ease;
+}
+.skip-link:focus { top: 12px; }
+
+.noscript-note {
+  position: fixed;
+  left: 50%; bottom: 110px;
+  transform: translateX(-50%);
+  z-index: 40;
+  max-width: 90vw;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--paper-light);
+  box-shadow: 0 6px 24px rgba(60, 45, 28, .2);
+  font-size: .95rem;
+  text-align: center;
+}
+.noscript-note a { color: var(--ink); }
+
+/* ---------- Carousel ---------- */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  transition: height .75s var(--ease);
+}
+
+.track {
+  display: flex;
+  align-items: flex-start;
+  transition: transform .95s var(--ease);
+  will-change: transform;
+}
+
+.slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(var(--header-h) + 16px)
+    clamp(20px, 6vw, 80px)
+    calc(var(--footer-h) + 28px);
+}
+
+/* ---------- Invitation slide ---------- */
+/* Invitation document (PDF) */
+.invite-page {
+  display: block;
+  width: min(86vw, 460px, calc(66svh * .707));
+  height: auto;
+  border: 1px solid #a7b7d0;
+}
+/* ---------- Shared headings ---------- */
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: .78rem;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.script-title {
+  margin: 0;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(2.9rem, 8.6vw, 5.2rem);
+  line-height: 1.18;
+  padding: .04em 0 .12em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.slide-details .script-title,
+.slide-rsvp .script-title { font-size: clamp(2.6rem, 7.2vw, 4.5rem); }
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(240px, 56%);
+  margin: 14px auto 24px;
+}
+.rule::before,
+.rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+.rule::before { background: linear-gradient(90deg, transparent, var(--gold)); }
+.rule::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.rule span {
+  width: 6px; height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--blue-deep);
+  box-shadow: 0 0 0 3px rgba(169, 191, 216, .28);
+}
+
+.lede {
+  max-width: 32em;
+  margin: 0 auto;
+  font-size: clamp(1.12rem, 1rem + .5vw, 1.35rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+/* ---------- Details slide ---------- */
+.details-inner {
+  width: 100%;
+  max-width: 660px;
+  text-align: center;
+}
+
+.details-list {
+  max-width: 470px;
+  margin: 38px auto 34px;
+  text-align: left;
+}
+.details-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 19px 4px;
+  border-top: 1px solid rgba(36, 33, 29, .13);
+}
+.details-row:last-child { border-bottom: 1px solid rgba(36, 33, 29, .13); }
+.details-row dt {
+  font-family: var(--display);
+  font-size: .7rem;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.details-row dd {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.05rem + .6vw, 1.42rem);
+  line-height: 1.35;
+  color: var(--ink);
+}
+.details-row .sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.02rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.dress {
+  display: inline-block;
+  font-family: var(--script);
+  font-size: clamp(1.9rem, 1.6rem + 1.2vw, 2.35rem);
+  line-height: 1;
+  color: var(--ink);
+  padding-top: .1em;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(36, 33, 29, .35);
+  background: transparent;
+  font-family: var(--display);
+  font-size: .74rem;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .35s ease, color .35s ease, border-color .35s ease, transform .35s ease;
+}
+.pill-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper-light);
+  transform: translateY(-2px);
+}
+.pill-btn:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 4px; }
+.pill-btn span { transition: transform .35s ease; }
+.pill-btn:hover span { transform: translateX(4px); }
+
+/* ---------- RSVP slide ---------- */
+.rsvp-inner {
+  width: 100%;
+  max-width: 660px;
+  text-align: center;
+}
+
+.form-card {
+  position: relative;
+  max-width: 620px;
+  margin: 32px auto 16px;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow:
+    0 34px 64px -34px rgba(40, 32, 22, .4),
+    0 2px 6px rgba(40, 32, 22, .06),
+    0 0 0 1px rgba(180, 155, 114, .4);
+}
+.form-card iframe {
+  display: block;
+  width: 100%;
+  height: 826px;
+  border: 0;
+  background: #fff;
+}
+
+/* ---------- Bottom nav ---------- */
+.site-nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 25;
+  display: flex;
+  justify-content: center;
+  padding: 16px 20px calc(22px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  pointer-events: auto;
+}
+.dot {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: width .45s var(--ease);
+}
+.dot::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 7px; height: 7px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: #a7b7d0;
+  transition: width .45s var(--ease), height .45s var(--ease), background .35s ease, box-shadow .35s ease;
+}
+.dot:hover::before { background: #8fa3c2; }
+.dot.is-active { width: 46px; }
+.dot.is-active::before {
+  width: 38px;
+  height: 10px;
+  background: #a7b7d0;
+}
+.dot:focus-visible { outline: none; }
+.dot:focus-visible::before {
+  outline: 2px solid var(--blue-deep);
+  outline-offset: 4px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  :root { --header-h: 32px; --footer-h: 66px; }
+  .slide { padding-left: 18px; padding-right: 18px; }
+  .details-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 16px 2px;
+  }
+  .details-list { margin-top: 30px; }
+  .form-card iframe { height: 760px; }
+}
+
+@media (max-height: 640px) {
+  .invite-page { width: min(86vw, 460px, calc(60svh * .707)); }
+  .slide { justify-content: flex-start; padding-top: calc(var(--header-h) + 28px); }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+  }
+  .track { transition: none; }
+}
