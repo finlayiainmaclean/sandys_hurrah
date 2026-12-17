@@ -171,7 +171,8 @@ button { font: inherit; color: inherit; }
   text-wrap: balance;
 }
 .slide-details .script-title,
-.slide-rsvp .script-title { font-size: clamp(2.6rem, 7.2vw, 4.5rem); }
+.slide-rsvp .script-title,
+.slide-photos .script-title { font-size: clamp(2.6rem, 7.2vw, 4.5rem); }
 
 .rule {
   display: flex;
@@ -287,6 +288,23 @@ button { font: inherit; color: inherit; }
   max-width: 660px;
   text-align: center;
 }
+
+/* ---------- Photos slide ---------- */
+.photos-inner {
+  width: 100%;
+  max-width: 660px;
+  text-align: center;
+}
+.photos-inner .lede { margin-bottom: 34px; }
+.lede-link {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  transition: border-color .3s ease;
+}
+.lede-link:hover { border-color: var(--ink); }
+.lede-link:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 4px; }
+a.pill-btn { text-decoration: none; }
 
 .form-card {
   position: relative;

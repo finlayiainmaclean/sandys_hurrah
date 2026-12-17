@@ -8,7 +8,7 @@
   const detailsRsvpBtn = document.getElementById('detailsRsvpBtn');
   const live = document.getElementById('srStatus');
 
-  const slideNames = ['Invitation', 'Details', 'RSVP'];
+  const slideNames = ['Invitation', 'Details', 'RSVP', 'Photos'];
 
   let index = 0;
 
